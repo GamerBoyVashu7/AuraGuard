@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">AuraGuard</string>
+    <string name="app_tagline">Family Anti-Theft &amp; Security</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_live_location">Location</string>
+    <string name="nav_family">Family</string>
+    <string name="nav_alerts">Alerts</string>
+    <string name="nav_devices">Devices</string>
+    <string name="nav_remote_alarm">Remote Alarm</string>
+    <string name="nav_camera_requests">Camera Requests</string>
+    <string name="nav_security_history">Security History</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_privacy_permissions">Privacy &amp; Permissions</string>
+    <string name="nav_ai_advisor">AI Security Advisor</string>
+
+    <!-- Auth & Onboarding -->
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="auth_subtitle">Zero-trust family device protection, live consent-based GPS, and remote lost-phone recovery.</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_get_started">Activate Shield</string>
+
+    <!-- Security & Vault -->
+    <string name="vault_locked_title">Protected Security Vault</string>
+    <string name="vault_locked_subtitle">Enter your 6-digit AuraGuard PIN or verify with biometrics to unlock.</string>
+    <string name="vault_intruder_armed_notice">Intruder Protection Armed: Repeated wrong PIN attempts capture a front-camera verification photo with visible alert.</string>
+    <string name="remote_alarm_warning_title">LOST PHONE ALERT</string>
+    <string name="remote_alarm_stop_action">Silence &amp; Verify Owner</string>
+
+    <!-- Errors & Status -->
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="error_offline">Device appears offline. Changes will sync when reconnected.</string>
+    <string name="maps_key_missing_notice">Google Maps API key not configured. Add MAPS_API_KEY in AI Studio Secrets for live map tiles; tactical coordinate radar is active.</string>
+</resources>

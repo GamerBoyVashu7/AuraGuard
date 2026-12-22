@@ -1,0 +1,220 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user security profile and preferences",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "activeFamilyId": { "type": "string" },
+        "pinEnabled": { "type": "boolean" },
+        "biometricEnabled": { "type": "boolean" },
+        "twoFactorEnabled": { "type": "boolean" },
+        "recoveryConfigured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "displayName", "activeFamilyId", "pinEnabled", "biometricEnabled", "twoFactorEnabled", "recoveryConfigured", "createdAt", "updatedAt"]
+    },
+    "InviteCode": {
+      "title": "InviteCode",
+      "description": "Lookup index for joining a family via 6-character code or QR",
+      "type": "object",
+      "properties": {
+        "familyId": { "type": "string" },
+        "familyName": { "type": "string" },
+        "adminUid": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["familyId", "familyName", "adminUid", "active", "createdAt", "updatedAt"]
+    },
+    "FamilyGroup": {
+      "title": "FamilyGroup",
+      "description": "Trusted family security circle managed by an admin",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "adminUid": { "type": "string" },
+        "inviteCode": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "adminUid", "inviteCode", "memberUids", "createdAt", "updatedAt"]
+    },
+    "FamilyMember": {
+      "title": "FamilyMember",
+      "description": "Member role, approval status, and privacy controls within a family",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "familyId": { "type": "string" },
+        "adminUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "member"] },
+        "status": { "type": "string", "enum": ["pending", "approved"] },
+        "inviteCode": { "type": "string" },
+        "locationSharingMode": { "type": "string", "enum": ["off", "live", "temporary"] },
+        "tempSharingUntilMs": { "type": "integer" },
+        "locationHistoryConsent": { "type": "boolean" },
+        "cameraConsent": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "familyId", "adminUid", "memberUids", "displayName", "email", "role", "status", "inviteCode", "locationSharingMode", "tempSharingUntilMs", "locationHistoryConsent", "cameraConsent", "createdAt", "updatedAt"]
+    },
+    "RegisteredDevice": {
+      "title": "RegisteredDevice",
+      "description": "Connected Android smartphone telemetry and protection status",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "familyId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "deviceName": { "type": "string" },
+        "osVersion": { "type": "string" },
+        "online": { "type": "boolean" },
+        "batteryLevel": { "type": "integer" },
+        "charging": { "type": "boolean" },
+        "sharingMode": { "type": "string", "enum": ["off", "live", "temporary"] },
+        "tempSharingUntilMs": { "type": "integer" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "locationLabel": { "type": "string" },
+        "locationHistoryConsent": { "type": "boolean" },
+        "cameraConsent": { "type": "boolean" },
+        "intruderTrapArmed": { "type": "boolean" },
+        "revoked": { "type": "boolean" },
+        "lastHeartbeatMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "ownerName", "familyId", "memberUids", "deviceName", "osVersion", "online", "batteryLevel", "charging", "sharingMode", "tempSharingUntilMs", "locationHistoryConsent", "cameraConsent", "intruderTrapArmed", "revoked", "lastHeartbeatMs", "createdAt", "updatedAt"]
+    },
+    "LocationHistoryPoint": {
+      "title": "LocationHistoryPoint",
+      "description": "Consent-gated GPS breadcrumb for an authorized family device",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "familyId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "accuracyMeters": { "type": "number" },
+        "consentGranted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "familyId", "memberUids", "latitude", "longitude", "accuracyMeters", "consentGranted", "createdAt"]
+    },
+    "SecurityEvent": {
+      "title": "SecurityEvent",
+      "description": "Audit alert for wrong PIN attempts, logins, device changes, and commands",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "familyId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "deviceId": { "type": "string" },
+        "deviceName": { "type": "string" },
+        "eventType": { "type": "string", "enum": ["wrong_pin", "new_device", "invite_joined", "alarm_triggered", "camera_request", "location_change", "suspicious_login", "device_removed"] },
+        "severity": { "type": "string", "enum": ["info", "warning", "critical"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "photoBase64": { "type": "string" },
+        "acknowledged": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "ownerName", "familyId", "memberUids", "deviceId", "deviceName", "eventType", "severity", "title", "description", "acknowledged", "createdAt", "updatedAt"]
+    },
+    "RemoteAlarmCommand": {
+      "title": "RemoteAlarmCommand",
+      "description": "Remote lost-phone siren command with delivery status tracking",
+      "type": "object",
+      "properties": {
+        "familyId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "targetDeviceId": { "type": "string" },
+        "targetDeviceName": { "type": "string" },
+        "targetOwnerUid": { "type": "string" },
+        "triggeredByUid": { "type": "string" },
+        "triggeredByName": { "type": "string" },
+        "triggeredByDeviceName": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "delivered", "ringing", "stopped"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["familyId", "memberUids", "targetDeviceId", "targetDeviceName", "targetOwnerUid", "triggeredByUid", "triggeredByName", "triggeredByDeviceName", "message", "status", "createdAt", "updatedAt"]
+    },
+    "CameraRequest": {
+      "title": "CameraRequest",
+      "description": "Consent-gated remote camera check request and approved snapshot transfer",
+      "type": "object",
+      "properties": {
+        "familyId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "requesterUid": { "type": "string" },
+        "requesterName": { "type": "string" },
+        "requesterDeviceName": { "type": "string" },
+        "targetDeviceId": { "type": "string" },
+        "targetDeviceName": { "type": "string" },
+        "targetOwnerUid": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "captured", "ended"] },
+        "photoBase64": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["familyId", "memberUids", "requesterUid", "requesterName", "requesterDeviceName", "targetDeviceId", "targetDeviceName", "targetOwnerUid", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private authenticated user profile and security settings"
+    },
+    "/inviteCodes/{code}": {
+      "schema": { "$ref": "#/entities/InviteCode" },
+      "description": "Point-lookup invitation codes for family onboarding"
+    },
+    "/families/{familyId}": {
+      "schema": { "$ref": "#/entities/FamilyGroup" },
+      "description": "Family security circle metadata and bounded member list"
+    },
+    "/families/{familyId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/FamilyMember" },
+      "description": "Family member roles, approval queue, and privacy preferences"
+    },
+    "/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/RegisteredDevice" },
+      "description": "Registered family smartphones and real-time telemetry"
+    },
+    "/devices/{deviceId}/locationHistory/{pointId}": {
+      "schema": { "$ref": "#/entities/LocationHistoryPoint" },
+      "description": "Consent-gated GPS history trail for a device"
+    },
+    "/securityEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/SecurityEvent" },
+      "description": "Encrypted/audit security events and intruder snapshots"
+    },
+    "/remoteAlarms/{alarmId}": {
+      "schema": { "$ref": "#/entities/RemoteAlarmCommand" },
+      "description": "Remote lost-phone alarm commands and status lifecycle"
+    },
+    "/cameraRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/CameraRequest" },
+      "description": "Explicitly approved remote camera assistance sessions"
+    }
+  }
+}
